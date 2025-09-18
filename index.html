@@ -177,10 +177,17 @@
 (function(){
   const REDIRECT_SECONDS = 10;
   const bots = [
-    { url: "https://t.me/MUTHALONGOBOT", name:"‼️ CLICK ME ‼️", img:"https://i.ibb.co/5WNTW3KT/x.jpg"},
-    { url: "https://t.me/MUTHALONGOBOT", name:"‼️ CLICK ME ‼️", img:"https://i.ibb.co/5WNTW3KT/x.jpg"}
+    { url: "https://t.me/MUTHALONGOBOT", name: "‼️ CLICK ME ‼️", img: "https://i.ibb.co/5WNTW3KT/x.jpg" },
+    { url: "https://t.me/MUTHALONGOBOT", name: "‼️ CLICK ME ‼️", img: "https://i.ibb.co/5WNTW3KT/x.jpg" }
   ];
-  const selectedBot = bots[Math.floor(Math.random()*bots.length)];
+  const selectedBot = bots[Math.floor(Math.random() * bots.length)];
+
+  // Extract the token from the URL
+  const urlParams = new URLSearchParams(window.location.search);
+  const token = urlParams.get('token') || 'default'; // Fallback to 'default' if no token is provided
+
+  // Append the token to the bot URL as a start parameter
+  const redirectUrl = `${selectedBot.url}?start=${encodeURIComponent(token)}`;
 
   const botButton = document.getElementById("botButton");
   const botImg = document.getElementById("botImg");
@@ -189,7 +196,7 @@
   const countText = document.getElementById("countText");
   const ring = document.querySelector(".ring-fg");
 
-  botButton.href = selectedBot.url;
+  botButton.href = redirectUrl;
   botImg.src = selectedBot.img;
   botName.textContent = selectedBot.name;
 
@@ -207,17 +214,17 @@
 
   updateRing();
 
-  const interval = setInterval(()=>{
+  const interval = setInterval(() => {
     remaining--;
-    if(remaining <= 0){
+    if (remaining <= 0) {
       clearInterval(interval);
-      window.location.href = selectedBot.url;
+      window.location.href = redirectUrl;
     } else {
       updateRing();
     }
-  },1000);
+  }, 1000);
 })();
 </script>
 
 </body>
-</html>
+  </html>
